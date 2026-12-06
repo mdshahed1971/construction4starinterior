@@ -92,15 +92,18 @@ const serviceAreas = [
 function Reveal({
   children,
   className,
+  id,
 }: {
   children: React.ReactNode;
   className?: string;
+  id?: string;
 }) {
   const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
       className={className}
+      id={id}
       initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.16 }}
@@ -315,6 +318,8 @@ export function FeaturedProjectsSection() {
 export function ProcessSection() {
   const [activeStep, setActiveStep] = useState(0);
   const step = processSteps[activeStep];
+
+  if (!step) return null;
 
   return (
     <section className="process-section" id="process" aria-labelledby="process-heading">
