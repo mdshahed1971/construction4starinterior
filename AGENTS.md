@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- Keep the requested company showcase as the single `/` content route, with focused reusable page sections under `src/components` and shared visual tokens in `src/styles.css`; this preserves the specified page sequence while keeping presentation and interaction logic maintainable.
